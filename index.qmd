@@ -1,0 +1,35 @@
+---
+title: "Bootstrapped Intelligence"
+subtitle: "How intelligence emerges from the ground up"
+page-layout: full
+listing:
+  contents: "posts/*/index.qmd"
+  sort: "date desc"
+  type: default
+  categories: true
+  sort-ui: [date, title]
+  filter-ui: true
+  fields: [date, title, categories]
+---
+
+::: {.hero-banner}
+# Bootstrapped Intelligence
+### How intelligence emerges from the ground up
+:::
+
+::: {.callout-note}
+## About this archive
+This site mirrors the Substack publication [Bootstrapped Intelligence](https://bootstrappedintelligence.substack.com) and publishes each post in Quarto format, preserving the original essay and adding expanded material—code, equations, tables, and worked examples—that did not fit the newsletter format.
+:::
+
+## About
+
+A brief publication on how intelligence—artificial and human—emerges from the ground up, exploring self-training, model bootstrapping, and parallels between machine and biological learning.
+
+## What you will find
+
+- Self-training
+- Model bootstrapping
+- Machine learning
+- Cognitive science
+- Biological vs machine learning

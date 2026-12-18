@@ -1,0 +1,38 @@
+---
+title: "Coming soon"
+subtitle: "How intelligence emerges from the ground up"
+description: "A brief publication on how intelligence—artificial and human—emerges from the ground up, exploring self-training, model bootstrapping, and parallels between machine and biological learning."
+author: "Igor Kan"
+date: "2025-08-08"
+categories: ["Bootstrapped Intelligence"]
+format:
+  html:
+    toc: true
+    toc-depth: 3
+---
+
+::: {.callout-note}
+## Coming soon
+
+**Bootstrapped Intelligence** is preparing its first issues. This page will be updated as posts are published on the [Substack publication](https://bootstrappedintelligence.substack.com).
+:::
+
+## About Bootstrapped Intelligence
+
+A brief publication on how intelligence—artificial and human—emerges from the ground up, exploring self-training, model bootstrapping, and parallels between machine and biological learning.
+
+## Planned themes
+
+- Self-training
+- Model bootstrapping
+- Machine learning
+- Cognitive science
+- Biological vs machine learning
+
+## Original post
+
+The original Substack placeholder reads: *"Coming soon"*.
+
+## Revision history
+
+- v1.0.0 - 2025-08-08
