@@ -1,0 +1,121 @@
+[
+  {
+    "objectID": "posts/the-formal-logic-of-laughter-bridging/index.html",
+    "href": "posts/the-formal-logic-of-laughter-bridging/index.html",
+    "title": "The Formal Logic of Laughter: Bridging Computational Linguistics and Computational Humor",
+    "section": "",
+    "text": "NoteOriginally published on Substack\n\n\n\nThis is the Quarto edition of “The Formal Logic of Laughter: Bridging Computational Linguistics and Computational Humor”, first published 2026-02-01 on Bootstrapped Intelligence. It preserves the original essay and adds expanded material—code, equations, tables, and worked examples—that did not fit the newsletter format.\nHumor has long been regarded as one of the final frontiers of artificial intelligence because it necessitates not only a vast repository of cultural knowledge but also an intricate mastery of semantic ambiguity, timing, and social nuance. While modern large language models have demonstrated a remarkable ability to generate puns and satirical sketches, the underlying mechanism often relies more on high-dimensional pattern matching than on a genuine “sense” of wit. To understand how a machine might truly master comedy, we must examine the intersection of cognitive linguistics and formal logic through the lens of Script-based Semantic Theory of Humor (SSTH).\nThe core of most comedic structures lies in the concept of bisociation, a term coined by Arthur Koestler to describe the simultaneous mental perception of an idea in two habitually incompatible frames of reference. In computational terms, a joke can be modeled as a transition between two overlapping but contradictory semantic scripts. For an AI to generate a successful punchline, it must first establish a “normal” script ($S_1$) and then introduce an “opposing” script ($S_2$) that resolves the initial ambiguity in a surprising way. This transition is often represented as a maximization of the incongruity-resolution function, where the “funniness” $F$ of a statement is a product of the distance between scripts and the cognitive effort required to reconcile them.\n$$F _{i} w_i (S_1, S_2) (S_2|S_1)$$\nRecent research conducted in late 2025 and early 2026 suggests that while models like GPT-4o and DeepSeek-R1 can replicate the structural integrity of a joke, they often fall into the “memorization trap.” A study by researchers at Cardiff University revealed that when models are presented with novel wordplay or “puns” that do not exist in their training data, their accuracy in identifying the humorous intent drops significantly. This suggests that the current generation of AI is not “reasoning” through the joke’s phonetic or semantic layers but is instead retrieving sophisticated templates. To bridge this gap, newer agentic architectures are being developed to perform “multistep reasoning” before outputting a punchline, effectively simulating the human internal monologue of “setup, misdirection, and reveal.”\nThe challenge of multimodal humor—comedy that relies on the interaction between text, timing, and visual cues—remains a primary focus for developers. For example, the Oogiri dataset, inspired by Japanese improvisational comedy games, has become a standard benchmark for evaluating an AI’s ability to generate “out of the box” humor based on visual stimuli. As models become more integrated into the physical world via robotic and AR interfaces, the logic of comedy must adapt to include spatial and temporal variables. A joke’s effectiveness is often dependent on a specific $t_{delta}$, representing the “beat” or silence between the setup and the punchline, which must be optimized based on the listener’s real-time biometric feedback.\nAs we move deeper into 2026, the perception of AI-generated humor is shifting from skepticism to a form of collaborative creativity. User studies have shown that while people still harbor a “source bias”—rating jokes lower when they know an AI wrote them—this bias disappears in “source-blind” tests where the AI consistently performs on par with professional human writers. This suggests that the “logic of laughter” is indeed a codifiable phenomenon. By treating humor as a problem of script-switching and semantic optimization, we are not just teaching machines to tell jokes; we are teaching them to understand the fundamental contradictions and absurdities that define the human condition."
+  },
+  {
+    "objectID": "posts/the-formal-logic-of-laughter-bridging/index.html#sources-and-references",
+    "href": "posts/the-formal-logic-of-laughter-bridging/index.html#sources-and-references",
+    "title": "The Formal Logic of Laughter: Bridging Computational Linguistics and Computational Humor",
+    "section": "Sources and References",
+    "text": "Sources and References\n\nBinsted, K. (1996). Machine Humour: An Implemented Model of Punning Riddles. PhD Thesis, University of Edinburgh.\nCollados, J. C., et al. (2025). “Why the Long Interface? AI Systems Don’t ‘Get’ the Joke.” Cardiff University Research Journal.\nKim, S., & Chilton, L. B. (2025). “AI Humor Generation: Cognitive, Social and Creative Skills for Effective Humor.” Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems.\nRitchie, G. (2004). The Linguistic Analysis of Jokes. Routledge.\nSautet, E. (2025). “Computational Humor in the Era of LLMs: Evaluation of Oogiri Generation.” arXiv:2511.09133 [cs.CL].\n\n\n\n\n\n\n\nTipExpanded in this Quarto edition\n\n\n\nThis companion formalizes the Script-based Semantic Theory of Humor (SSTH) model, adds a normalized version of the incongruity-resolution function, a toy scorer, and an evaluation checklist."
+  },
+  {
+    "objectID": "posts/the-formal-logic-of-laughter-bridging/index.html#ssth-vocabulary",
+    "href": "posts/the-formal-logic-of-laughter-bridging/index.html#ssth-vocabulary",
+    "title": "The Formal Logic of Laughter: Bridging Computational Linguistics and Computational Humor",
+    "section": "SSTH vocabulary",
+    "text": "SSTH vocabulary\n\n\n\n\n\n\n\nTerm\nMeaning\n\n\n\n\nScript\nA structured bundle of background knowledge evoked by a text\n\n\nBisociation\nPerceiving an idea in two habitually incompatible frames at once\n\n\nIncongruity\nThe perceived distance between the activated scripts\n\n\nResolution\nThe cognitive work that makes the second script fit the first\n\n\nPunchline\nThe trigger that forces the script switch"
+  },
+  {
+    "objectID": "posts/the-formal-logic-of-laughter-bridging/index.html#the-incongruity-resolution-function",
+    "href": "posts/the-formal-logic-of-laughter-bridging/index.html#the-incongruity-resolution-function",
+    "title": "The Formal Logic of Laughter: Bridging Computational Linguistics and Computational Humor",
+    "section": "The incongruity-resolution function",
+    "text": "The incongruity-resolution function\nThe article’s model writes funniness as a weighted combination of script distance and resolution effort:\n\\[\nF \\approx \\sum_{i} w_i \\cdot \\operatorname{Incongruity}(S_1, S_2)\n      \\cdot \\operatorname{Resolution}(S_2 \\mid S_1).\n\\]\nA normalized form makes the factors comparable, with each term in \\([0,1]\\):\n\\[\nF = \\sum_i w_i\\, I(S_1,S_2)\\, R(S_2 \\mid S_1),\n\\qquad I, R \\in [0,1], \\quad \\sum_i w_i = 1.\n\\]\nThe model implies a trade-off: a huge script jump with no way to resolve it is nonsense rather than a joke, while a tiny jump is predictable and falls flat. Good comedy lives where both \\(I\\) and \\(R\\) are moderately high."
+  },
+  {
+    "objectID": "posts/the-formal-logic-of-laughter-bridging/index.html#toy-scorer",
+    "href": "posts/the-formal-logic-of-laughter-bridging/index.html#toy-scorer",
+    "title": "The Formal Logic of Laughter: Bridging Computational Linguistics and Computational Humor",
+    "section": "Toy scorer",
+    "text": "Toy scorer\nscripts/incongruity_score.py approximates \\(I\\) with \\(1 - \\text{Jaccard}(S_1,S_2)\\) and \\(R\\) with the overlap between the punchline and the two scripts:\ndef score(setup_a, setup_b, punchline):\n    s1, s2, p = tokens(setup_a), tokens(setup_b), tokens(punchline)\n    incongruity = 1.0 - jaccard(s1, s2)\n    resolution = jaccard(p, s1 | s2)\n    return incongruity, resolution, incongruity * resolution\nIt is deliberately crude—real humor lives in phonology, timing, and culture—but it captures the two-factor shape."
+  },
+  {
+    "objectID": "posts/the-formal-logic-of-laughter-bridging/index.html#the-memorization-trap",
+    "href": "posts/the-formal-logic-of-laughter-bridging/index.html#the-memorization-trap",
+    "title": "The Formal Logic of Laughter: Bridging Computational Linguistics and Computational Humor",
+    "section": "The memorization trap",
+    "text": "The memorization trap\nA key empirical question is whether a model reasons about a joke or merely retrieves a template. A useful sanity test is to compare performance on:\n\n\n\n\n\n\n\nTest\nWhat it probes\n\n\n\n\nKnown puns from training data\nRetrieval\n\n\nNovel wordplay not in training data\nReasoning / generalization\n\n\nMultimodal jokes (image + text)\nCross-modal integration\n\n\nTiming variants (\\(t_{\\delta}\\) between setup and punchline)\nTemporal sensitivity\n\n\n\nA large gap between known and novel items is evidence of template retrieval."
+  },
+  {
+    "objectID": "posts/the-formal-logic-of-laughter-bridging/index.html#research-and-design-checklist",
+    "href": "posts/the-formal-logic-of-laughter-bridging/index.html#research-and-design-checklist",
+    "title": "The Formal Logic of Laughter: Bridging Computational Linguistics and Computational Humor",
+    "section": "Research and design checklist",
+    "text": "Research and design checklist\n\nDefine precisely what counts as the two scripts for a stimulus.\nTest on held-out, novel wordplay—not just memorized puns.\nMeasure both incongruity and resolution, not one alone.\nInclude human baselines and source-blind ratings.\nTreat the score as a model of a judgment, not a ground truth."
+  },
+  {
+    "objectID": "posts/the-formal-logic-of-laughter-bridging/index.html#revision-history",
+    "href": "posts/the-formal-logic-of-laughter-bridging/index.html#revision-history",
+    "title": "The Formal Logic of Laughter: Bridging Computational Linguistics and Computational Humor",
+    "section": "Revision history",
+    "text": "Revision history\n\nv1.0.0 - 02/01/2026"
+  },
+  {
+    "objectID": "posts/the-formal-logic-of-laughter-bridging/index.html#revision-history-1",
+    "href": "posts/the-formal-logic-of-laughter-bridging/index.html#revision-history-1",
+    "title": "The Formal Logic of Laughter: Bridging Computational Linguistics and Computational Humor",
+    "section": "Revision history",
+    "text": "Revision history\n\nv1.0.0 - 02/01/2026\nQuarto edition — expanded with code, equations, tables, and demos"
+  },
+  {
+    "objectID": "posts/coming-soon/index.html",
+    "href": "posts/coming-soon/index.html",
+    "title": "Coming soon",
+    "section": "",
+    "text": "NoteComing soon\n\n\n\nBootstrapped Intelligence is preparing its first issues. This page will be updated as posts are published on the Substack publication."
+  },
+  {
+    "objectID": "posts/coming-soon/index.html#about-bootstrapped-intelligence",
+    "href": "posts/coming-soon/index.html#about-bootstrapped-intelligence",
+    "title": "Coming soon",
+    "section": "About Bootstrapped Intelligence",
+    "text": "About Bootstrapped Intelligence\nA brief publication on how intelligence—artificial and human—emerges from the ground up, exploring self-training, model bootstrapping, and parallels between machine and biological learning."
+  },
+  {
+    "objectID": "posts/coming-soon/index.html#planned-themes",
+    "href": "posts/coming-soon/index.html#planned-themes",
+    "title": "Coming soon",
+    "section": "Planned themes",
+    "text": "Planned themes\n\nSelf-training\nModel bootstrapping\nMachine learning\nCognitive science\nBiological vs machine learning"
+  },
+  {
+    "objectID": "posts/coming-soon/index.html#original-post",
+    "href": "posts/coming-soon/index.html#original-post",
+    "title": "Coming soon",
+    "section": "Original post",
+    "text": "Original post\nThe original Substack placeholder reads: “Coming soon”."
+  },
+  {
+    "objectID": "posts/coming-soon/index.html#revision-history",
+    "href": "posts/coming-soon/index.html#revision-history",
+    "title": "Coming soon",
+    "section": "Revision history",
+    "text": "Revision history\n\nv1.0.0 - 2025-08-08"
+  },
+  {
+    "objectID": "index.html#about",
+    "href": "index.html#about",
+    "title": "Bootstrapped Intelligence",
+    "section": "About",
+    "text": "About\nA brief publication on how intelligence—artificial and human—emerges from the ground up, exploring self-training, model bootstrapping, and parallels between machine and biological learning."
+  },
+  {
+    "objectID": "index.html#what-you-will-find",
+    "href": "index.html#what-you-will-find",
+    "title": "Bootstrapped Intelligence",
+    "section": "What you will find",
+    "text": "What you will find\n\nSelf-training\nModel bootstrapping\nMachine learning\nCognitive science\nBiological vs machine learning"
+  },
+  {
+    "objectID": "posts/index.html",
+    "href": "posts/index.html",
+    "title": "Posts",
+    "section": "",
+    "text": "Every post from Bootstrapped Intelligence. Original publication: https://bootstrappedintelligence.substack.com.\n\n\n\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\nThe Formal Logic of Laughter: Bridging Computational Linguistics and Computational Humor\n\n\n\nBootstrapped Intelligence\n\n\n\n\n\n\n2026-02-01\n\n\n\n\n\n\n\nComing soon\n\n\n\nBootstrapped Intelligence\n\n\n\n\n\n\n2025-08-08\n\n\n\n\n\nNo matching items"
+  }
+]

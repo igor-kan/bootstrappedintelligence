@@ -1,0 +1,16 @@
+[
+  {
+    "listing": "/index.html",
+    "items": [
+      "/posts/the-formal-logic-of-laughter-bridging/index.html",
+      "/posts/coming-soon/index.html"
+    ]
+  },
+  {
+    "listing": "/posts/index.html",
+    "items": [
+      "/posts/the-formal-logic-of-laughter-bridging/index.html",
+      "/posts/coming-soon/index.html"
+    ]
+  }
+]
